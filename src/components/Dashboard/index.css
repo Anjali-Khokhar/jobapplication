@@ -1,0 +1,30 @@
+.dashboard-container {
+  max-width: 900px;
+  margin: 80px auto;
+  background: #ffffff;
+  padding: 50px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.dashboard-title {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.dashboard-description {
+  font-size: 16px;
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.dashboard-button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}

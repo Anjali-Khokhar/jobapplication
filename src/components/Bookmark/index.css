@@ -1,0 +1,19 @@
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  background-color: #f5f7fa;
+}
+.remove-btn {
+  background: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+.clickable {
+  cursor: pointer;
+}

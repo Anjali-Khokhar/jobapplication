@@ -1,0 +1,61 @@
+.jobs-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.page-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.jobs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.job-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+.job-card:hover {
+  transform: translateY(-4px);
+}
+
+.company {
+  font-weight: 600;
+  color: #475569;
+}
+
+.location {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.btns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.view-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.save-btn {
+  background: #fbbf24;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
