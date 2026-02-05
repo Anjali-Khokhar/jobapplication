@@ -1,96 +1,60 @@
-Job Application Web App (React JS)
+# Job Application Web App (React JS)
 
-Live Demo: [https://your-netlify-link.netlify.app
-](https://anjali-jobapp.netlify.app/login)
-Project Overview
+**Live Demo:** https://anjali-jobapp.netlify.app/login
 
-This project is a Job Application Web Application developed using React JS.
+## Project Overview
+
+This project is a **Job Application Web Application** developed using **React JS**.  
 It allows users to enter job application details through a responsive form interface.
-The project demonstrates practical knowledge of React components, state management, form handling, and deployment.
 
-This application is built as part of learning modern Frontend Web Development and showcases skills required for a React Developer / Frontend Developer role.
+The project demonstrates practical knowledge of:
 
-Technologies Used
+- React Components
+- State Management
+- Form Handling
+- Responsive UI Design
+- Deployment using Netlify
 
-React JS
+This project is suitable for showcasing skills for a **Frontend Developer / React Developer** role.
 
-JavaScript (ES6)
+## Technologies Used
 
-HTML5
+- React JS
+- JavaScript (ES6)
+- HTML5
+- CSS3
+- Git & GitHub
+- Netlify (Deployment)
 
-CSS3
+## Key Features
 
-Git & GitHub
+- Responsive job application form
+- Component-based architecture
+- Form handling using React state
+- Clean and simple user interface
+- Live deployed project on Netlify
+- Organized project structure
 
-Netlify (Deployment)
+## Deployment
 
-Key Features
+This project is deployed using **Netlify**.
 
-Responsive job application form
+🔗 Live Project Link:  
+https://anjali-jobapp.netlify.app/login
 
-Component-based architecture
+## Skills Demonstrated
 
-Form handling using React state
+- React JS Development
+- Component Design
+- State Management
+- Form Handling
+- Responsive Web Design
+- Git Version Control
+- Deployment using Netlify
 
-Clean and simple UI design
+## Author
 
-Production deployment on Netlify
-
-Organized project structure
-
-Project Structure
-src
- ├── components
- ├── App.js
- ├── index.js
- ├── App.css
-
-Installation and Setup
-Clone the repository
-git clone https://github.com/Anjali-Khokhar/jobapplication.git
-
-Navigate to project folder
-cd jobapplication
-
-Install dependencies
-npm install
-
-Run the application
-npm start
-
-
-Open in browser:
-http://localhost:3000
-
-Build for Production
-npm run build
-
-
-This generates the optimized build folder used for deployment.
-
-Deployment
-
-This project is deployed using Netlify.
-
-Live Link:[ https://your-netlify-link.netlify.app
-](https://anjali-jobapp.netlify.app/login)
-Skills Demonstrated
-
-React JS Development
-
-Component Design
-
-State Management
-
-Form Handling
-
-Responsive Web Design
-
-Git Version Control
-
-Deployment using Netlify
-
-Author
-
-Anjali Khokhar
+**Anjali Khokhar**  
 GitHub: https://github.com/Anjali-Khokhar
+
+
