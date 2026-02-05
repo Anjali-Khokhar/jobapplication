@@ -1,6 +1,6 @@
 # Job Application Web App (React JS)
 
-**Live Demo:**(https://69846eedd1279d1652ef2d90--anjali-jobapp.netlify.app/)
+**Live Demo:**(https://jobapplication-eta.vercel.app/login)
 
 ## Project Overview
 
@@ -40,7 +40,7 @@ This project is suitable for showcasing skills for a **Frontend Developer / Reac
 This project is deployed using **Netlify**.
 
 🔗 Live Project Link:  
-https://69846eedd1279d1652ef2d90--anjali-jobapp.netlify.app/
+https://69846eedd1279d1652ef2d90--anjali-jobapp.netlify.app
 
 ## Skills Demonstrated
 
