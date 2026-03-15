@@ -1,0 +1,28 @@
+.postjob-container{
+display:flex;
+justify-content:center;
+margin-top:40px;
+}
+
+.postjob-form{
+display:flex;
+flex-direction:column;
+width:400px;
+gap:10px;
+}
+
+.postjob-form input,
+.postjob-form textarea{
+padding:8px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.postjob-form button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px;
+cursor:pointer;
+border-radius:5px;
+}

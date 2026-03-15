@@ -1,109 +1,153 @@
-import {useEffect, useState} from 'react'
-import {useParams, useHistory} from 'react-router-dom'
-import Cookies from 'js-cookie'
-import Navbar from '../Navbar'
-import './index.css'
+import {useParams} from "react-router-dom"
+import {useEffect, useState} from "react"
+import Navbar from "../Navbar"
+import "./index.css"
 
 const JobDetails = () => {
+
   const {id} = useParams()
-  const history = useHistory()
 
   const [job, setJob] = useState(null)
-  const [status, setStatus] = useState('loading')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
+
+  const [appliedJobs, setAppliedJobs] = useState(
+    JSON.parse(localStorage.getItem("appliedJobs")) || []
+  )
+
+  const [savedJobs, setSavedJobs] = useState(
+    JSON.parse(localStorage.getItem("savedJobs")) || []
+  )
 
   useEffect(() => {
-    const jwtToken = Cookies.get('jwt_token')
-    if (!jwtToken) {
-      history.push('/login')
-      return
-    }
 
-    const fetchJobDetails = async () => {
-      setStatus('loading')
+    const getJob = async () => {
+
       try {
-        const response = await fetch(
-          'https://remotive.com/api/remote-jobs'
-        )
-        const data = await response.json()
 
-        const selectedJob = data.jobs.find(
-          eachJob => eachJob.id.toString() === id
-        )
+        const res = await fetch("https://remotive.com/api/remote-jobs")
+        const data = await res.json()
 
-        setJob(selectedJob)
-        setStatus('success')
+        const found = data.jobs.find(j => j.id.toString() === id)
+
+        if (found) {
+          setJob(found)
+        } else {
+          setError("Job not found")
+        }
+
+        setLoading(false)
+
       } catch {
-        setStatus('failure')
+
+        setError("Failed to load job details")
+        setLoading(false)
+
       }
+
     }
 
-    fetchJobDetails()
-  }, [history, id])
+    getJob()
 
-  const onSaveJob = () => {
-    const savedJobs =
-      JSON.parse(localStorage.getItem('savedJobs')) || []
+  }, [id])
 
-    const isAlreadySaved = savedJobs.some(
-      each => each.id === job.id
-    )
 
-    if (!isAlreadySaved) {
-      const updatedJobs = [...savedJobs, job]
-      localStorage.setItem(
-        'savedJobs',
-        JSON.stringify(updatedJobs)
-      )
-    }
+  /* APPLY JOB FUNCTION */
+
+  const applyJob = jobId => {
+
+    const alreadyApplied = appliedJobs.includes(jobId)
+
+    if (alreadyApplied) return
+
+    const updated = [...appliedJobs, jobId]
+
+    setAppliedJobs(updated)
+
+    localStorage.setItem("appliedJobs", JSON.stringify(updated))
+
   }
 
-  const onApplyJob = () => {
-    alert('Job applied successfully (mock)')
+
+  /* SAVE JOB FUNCTION */
+
+  const saveJob = () => {
+
+    const alreadySaved = savedJobs.find(j => j.id === job.id)
+
+    if (alreadySaved) return
+
+    const updated = [...savedJobs, job]
+
+    setSavedJobs(updated)
+
+    localStorage.setItem("savedJobs", JSON.stringify(updated))
+
   }
+
+
+  const isSaved = savedJobs.some(j => j.id === job?.id)
+  const isApplied = appliedJobs.includes(job?.id)
+
+
+  if (loading) return <p>Loading job details...</p>
+
+  if (error) return <p>{error}</p>
+
+  if (!job) return <p>Job not found</p>
+
 
   return (
+
     <>
       <Navbar />
 
-      <div className="job-details-page">
-        {status === 'loading' && <p>Loading job details...</p>}
-        {status === 'failure' && <p>Something went wrong</p>}
+      <div className="job-details-container">
 
-        {status === 'success' && job && (
-          <div className="job-details-card">
-            <h2>{job.title}</h2>
-            <p className="company">{job.company_name}</p>
-            <p className="location">
-              {job.candidate_required_location}
-            </p>
+        <h2>{job.title}</h2>
 
-            <div
-              className="description"
-              dangerouslySetInnerHTML={{
-                __html: job.description,
-              }}
-            />
+        <p><strong>Company:</strong> {job.company_name}</p>
 
-            <div className="actions">
-              <button
-                className="apply-btn"
-                onClick={onApplyJob}
-              >
-                Apply Job
-              </button>
+        <p><strong>Location:</strong> {job.candidate_required_location}</p>
 
-              <button
-                className="save-btn"
-                onClick={onSaveJob}
-              >
-                Save ⭐
-              </button>
-            </div>
-          </div>
-        )}
+        <div
+          className="job-description"
+          dangerouslySetInnerHTML={{__html: job.description}}
+        />
+
+        <div className="job-actions">
+
+          <button
+            className="apply-btn"
+            onClick={() => applyJob(job.id)}
+            disabled={isApplied}
+          >
+            {isApplied ? "Applied ✅" : "Apply"}
+          </button>
+
+          <button
+            className="save-btn"
+            onClick={saveJob}
+            disabled={isSaved}
+          >
+            {isSaved ? "Saved ⭐" : "Save Job"}
+          </button>
+
+          <a
+            href={job.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="external-link"
+          >
+            View Original Job
+          </a>
+
+        </div>
+
       </div>
     </>
   )
+
 }
 
 export default JobDetails

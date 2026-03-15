@@ -1,67 +1,87 @@
-import {useEffect, useState} from 'react'
-import Cookies from 'js-cookie'
-import {useHistory} from 'react-router-dom'
-import Navbar from '../Navbar'
-import './index.css'
+import {useState, useEffect} from "react"
+import {useNavigate} from "react-router-dom"
+import Navbar from "../Navbar"
+import "./index.css"
 
 const BookMarks = () => {
-  const [savedJobs, setSavedJobs] = useState([])
-  const history = useHistory()
+
+  const navigate = useNavigate()
+  const [jobs, setJobs] = useState([])
 
   useEffect(() => {
-    const jwtToken = Cookies.get('jwt_token')
-    if (!jwtToken) {
-      history.push('/login')
-    } else {
-      const jobs = JSON.parse(localStorage.getItem('savedJobs')) || []
-      setSavedJobs(jobs)
-    }
-  }, [history])
+  const storedJobs = localStorage.getItem("savedJobs")
 
-  const onRemoveJob = id => {
-    const updatedJobs = savedJobs.filter(job => job.id !== id)
-    setSavedJobs(updatedJobs)
-    localStorage.setItem('savedJobs', JSON.stringify(updatedJobs))
+  if (storedJobs) {
+    setJobs(JSON.parse(storedJobs))
+  } else {
+    setJobs([])
   }
+}, [])
 
-  const onViewDetails = id => {
-    history.push(`/jobs/${id}`)
+  const removeJob = id => {
+
+    const updated = jobs.filter(job => job.id !== id)
+
+    setJobs(updated)
+
+    localStorage.setItem("savedJobs", JSON.stringify(updated))
+
   }
 
   return (
+
     <>
-      <Navbar />
+      <Navbar/>
 
-      <div className="jobs-page">
-        <h1>Bookmarked Jobs ⭐</h1>
+      <div className="bookmark-container">
 
-        {savedJobs.length === 0 ? (
-          <p>No saved jobs</p>
+        <h1>Saved Jobs</h1>
+
+        {jobs.length === 0 ? (
+          <div className="no-jobs">
+  <h2>No Saved Jobs Yet</h2>
+  <p>Start saving jobs you like ⭐</p>
+</div>
         ) : (
-          <ul className="jobs-list">
-            {savedJobs.map(job => (
-              <li
-                key={job.id}
-                className="job-card clickable"
-                onClick={() => onViewDetails(job.id)}
-              >
+
+          <div className="bookmark-grid">
+
+            {jobs.map(job => (
+
+              <li key={job.id} className="bookmark-card">
+
                 <h3>{job.title}</h3>
+
                 <p>{job.company_name}</p>
+
                 <p>{job.candidate_required_location}</p>
 
-                <button
-                  className="remove-btn"
-                  onClick={e => {
-                    e.stopPropagation()
-                    onRemoveJob(job.id)
-                  }}
-                >
-                  Remove ❌
-                </button>
+                <div className="bookmark-buttons">
+
+  <button
+    className="details-btn"
+    onClick={() => navigate(`/jobs/${job.id}`)}
+  >
+    View Details
+  </button>
+
+  <button
+    className="remove-btn"
+    onClick={() => removeJob(job.id)}
+  >
+    Remove
+  </button>
+
+</div>
+
               </li>
+
             ))}
-          </ul>
+
+          </div>
+
         )}
+
       </div>
     </>
   )

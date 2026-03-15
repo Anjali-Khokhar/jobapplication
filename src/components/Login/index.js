@@ -1,73 +1,79 @@
 import {useState} from "react"
 import Cookies from "js-cookie"
-import {Redirect} from "react-router-dom"
+import {useNavigate, Navigate} from "react-router-dom"
 import "./index.css"
 
-const Login = (props) => {
+const Login = () => {
+
+  const navigate = useNavigate()
+
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
-  const [errorMsg, setErrorMsg] = useState("")
-  const [showError, setShowError] = useState(false)
+  const [error, setError] = useState("")
 
-  const apiUrl = "https://apis.ccbp.in/login"
-  
-  const submitForm = async (event) => {
+  const onSubmitSuccess = jwtToken => {
+    Cookies.set("jwt_token", jwtToken, {expires: 30})
+    navigate("/dashboard")
+  }
+
+  const submitForm = async event => {
     event.preventDefault()
 
     const userDetails = {username, password}
+
+    const url = "https://apis.ccbp.in/login"
+
     const options = {
       method: "POST",
-      Headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(userDetails)
+      body: JSON.stringify(userDetails),
     }
-    const response = await fetch(apiUrl, options)
+
+    const response = await fetch(url, options)
+    const data = await response.json()
 
     if (response.ok) {
-      const data = await response.json()
-      Cookies.set("jwt_token", data.jwt_token, {expires: 30})
-      const {history} = props
-      history.replace("/")
+      onSubmitSuccess(data.jwt_token)
     } else {
-      const data = await response.json()
-      setErrorMsg(data.error_msg)
-      setShowError(true)
+      setError(data.error_msg)
     }
-
   }
 
-  if (Cookies.get("jwt_token") !== undefined) {
-    return <Redirect to="/" />
+  if (Cookies.get("jwt_token")) {
+    return <Navigate to="/dashboard" />
   }
 
   return (
     <div className="login-container">
-      <form className="login-form" onSubmit={submitForm}>
-        <h1 className="login-heading">Login</h1>
 
-        <label className="label" htmlFor="username">USERNAME</label>
+      <form className="login-card" onSubmit={submitForm}>
+
+        <h1 className="login-title">Login</h1>
+
+        <label className="login-label">USERNAME</label>
         <input
-          id="username"
-          type="text"
+          className="login-input"
+          placeholder="Enter username"
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          className="input"
+          onChange={e => setUsername(e.target.value)}
         />
 
-        <label className="label" htmlFor="password">PASSWORD</label>
+        <label className="login-label">PASSWORD</label>
         <input
-          id="password"
+          className="login-input"
           type="password"
+          placeholder="Enter password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="input"
+          onChange={e => setPassword(e.target.value)}
         />
 
-        <button type="submit" className="login-button">
+        <button className="login-button" type="submit">
           Login
         </button>
 
-        {showError && <p className="error-text">*{errorMsg}</p>}
+        {error && <p className="error-msg">{error}</p>}
+
       </form>
+
     </div>
   )
 }

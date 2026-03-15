@@ -1,45 +1,49 @@
-import {Link, withRouter} from 'react-router-dom'
-import {useEffect, useState} from 'react'
-import Cookies from 'js-cookie'
-import './index.css'
+import {useNavigate, NavLink} from "react-router-dom"
+import Cookies from "js-cookie"
+import "./index.css"
 
-const Navbar = props => {
-  const [count, setCount] = useState(0)
+const Navbar = () => {
 
-  useEffect(() => {
-    const jobs = JSON.parse(localStorage.getItem('savedJobs')) || []
-    setCount(jobs.length)
-  }, [props.location])
+  const navigate = useNavigate()
 
-  const onLogout = () => {
-    Cookies.remove('jwt_token')
-    props.history.replace('/login')
+  const logout = () => {
+    Cookies.remove("jwt_token")
+    navigate("/login")
   }
 
   return (
+
     <nav className="navbar">
-      <h2 className="logo">JobBoard</h2>
+
+      <div className="logo">
+        JobBoard
+      </div>
 
       <ul className="nav-links">
+
         <li>
-          <Link to="/">Dashboard</Link>
+          <NavLink to="/" className="nav-link">Home</NavLink>
         </li>
+
         <li>
-          <Link to="/jobs">Jobs</Link>
+          <NavLink to="/jobs" className="nav-link">Jobs</NavLink>
         </li>
+
         <li>
-          <Link to="/bookmarks">
-            Bookmarks ⭐ ({count})
-          </Link>
+          <NavLink to="/saved" className="nav-link">Saved</NavLink>
         </li>
+
         <li>
-          <button onClick={onLogout} className="logout-btn">
+          <button className="logout-btn" onClick={logout}>
             Logout
           </button>
         </li>
+
       </ul>
+
     </nav>
+
   )
 }
 
-export default withRouter(Navbar)
+export default Navbar

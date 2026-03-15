@@ -1,25 +1,67 @@
-import {Switch, Route} from "react-router-dom"
-import './App.css'
+import {Routes, Route, Navigate} from "react-router-dom";
 
-import Login from './components/Login'
-import Dashboard from './components/Dashboard'
-import Jobs from "./components/Jobs"
-import JobDetails from "./components/JobDetails"
-import BookMarks from"./components/Bookmark"
-import ProtectedRoute from "./components/ProtectedRoute/protectedRoute"
-
-
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import Jobs from "./components/Jobs";
+import Home from "./components/Home";
+import JobDetails from "./components/JobDetails";
+import BookMarks from "./components/Bookmark";
+import PostJob from "./components/PostJob";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ApplyJob from "./components/ApplyJob";
 
 function App() {
   return (
-    <Switch>
-      <Route exact path="/login" component={Login} />
-      <ProtectedRoute exact path = "/" component={Dashboard} />
-      <ProtectedRoute exact  path = "/jobs" component={Jobs} />
-      <ProtectedRoute exact path="/jobs/:id" component={JobDetails} />
-      <ProtectedRoute exact path="/bookmarks" component={BookMarks} />
-    </Switch>
+    <Routes>
+
+      {/* Redirect root to login */}
+      <Route path="/" element={<Navigate to="/login" />} />
+
+      {/* Public Routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/jobs" element={<Jobs />} />
+      <Route path="/jobs/:id" element={<JobDetails />} />
+      <Route path="/home" element={<Home />} />
+      <Route path="/saved" element={<BookMarks />} />
+      {/* Protected Routes */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/bookmarks"
+        element={
+          <ProtectedRoute>
+            <BookMarks />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/post-job"
+        element={
+          <ProtectedRoute>
+            <PostJob />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/apply/:id"
+        element={
+          <ProtectedRoute>
+            <ApplyJob />
+          </ProtectedRoute>
+        }
+      />
+
+    </Routes>
   )
 }
 
-export default App
+export default App;

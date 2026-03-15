@@ -1,30 +1,59 @@
-.dashboard-container {
-  max-width: 900px;
-  margin: 80px auto;
-  background: #ffffff;
-  padding: 50px;
-  border-radius: 14px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+.dashboard-bg{
+  height:90vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background: linear-gradient(
+    135deg,
+    #5f7cff,
+    #7a4fd4
+  );
 }
 
-.dashboard-title {
-  font-size: 34px;
-  margin-bottom: 12px;
+/* center card */
+
+.dashboard-card{
+  background:white;
+  padding:50px 80px;
+  border-radius:18px;
+  text-align:center;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  max-width:700px;
 }
 
-.dashboard-description {
-  font-size: 16px;
-  color: #64748b;
-  margin-bottom: 30px;
+/* title */
+
+.dashboard-title{
+  font-size:36px;
+  margin-bottom:10px;
 }
 
-.dashboard-button {
-  background: #2563eb;
-  color: #ffffff;
-  border: none;
-  padding: 12px 28px;
-  font-size: 16px;
-  border-radius: 8px;
-  cursor: pointer;
+/* description */
+
+.dashboard-description{
+  color:#6b7280;
+  margin-bottom:30px;
+  font-size:18px;
+}
+
+/* button */
+
+.dashboard-button{
+  background:#3b82f6;
+  color:white;
+
+  border:none;
+  padding:12px 28px;
+  font-size:16px;
+
+  border-radius:8px;
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.dashboard-button:hover{
+  background:#2563eb;
 }
